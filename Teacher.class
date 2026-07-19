@@ -1,0 +1,55 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+public class Teacher extends Person {
+   private int numCourses = 0;
+   private String[] courses = new String[10];
+
+   public Teacher(String var1, String var2) {
+      super(var1, var2);
+   }
+
+   public boolean addCourse(String var1) {
+      for(int var2 = 0; var2 < this.numCourses; ++var2) {
+         if (this.courses[var2].equalsIgnoreCase(var1)) {
+            return false;
+         }
+      }
+
+      if (this.numCourses < this.courses.length) {
+         this.courses[this.numCourses] = var1;
+         ++this.numCourses;
+         return true;
+      } else {
+         return false;
+      }
+   }
+
+   public boolean removeCourse(String var1) {
+      for(int var2 = 0; var2 < this.numCourses; ++var2) {
+         if (this.courses[var2].equalsIgnoreCase(var1)) {
+            for(int var3 = var2; var3 < this.numCourses - 1; ++var3) {
+               this.courses[var3] = this.courses[var3 + 1];
+            }
+
+            --this.numCourses;
+            return true;
+         }
+      }
+
+      return false;
+   }
+
+   public void printCourses() {
+      System.out.println("Mata Kuliah yang Diampu " + this.getName() + ":");
+
+      for(int var1 = 0; var1 < this.numCourses; ++var1) {
+         String var10001 = this.courses[var1];
+         System.out.println("- " + var10001);
+      }
+
+   }
+
+   public String toString() {
+      String var10000 = this.getName();
+      return "Teacher: " + var10000 + "(" + this.getAddress() + ")";
+   }
+}

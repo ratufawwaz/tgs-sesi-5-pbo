@@ -1,0 +1,59 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+import java.util.Scanner;
+
+public class Main {
+   public Main() {
+   }
+
+   public static void main(String[] var0) {
+      Scanner var1 = new Scanner(System.in);
+      System.out.println("=== Input Data Dosen ===");
+      System.out.print("Nama Dosen   : ");
+      String var2 = var1.nextLine();
+      System.out.print("Alamat Dosen : ");
+      String var3 = var1.nextLine();
+      Teacher var4 = new Teacher(var2, var3);
+      System.out.print("Jumlah mata kuliah yang diampu: ");
+      int var5 = Integer.parseInt(var1.nextLine());
+
+      for(int var6 = 0; var6 < var5; ++var6) {
+         System.out.print("Mata Kuliah ke-" + (var6 + 1) + ": ");
+         String var7 = var1.nextLine();
+         boolean var8 = var4.addCourse(var7);
+         if (!var8) {
+            System.out.println("Mata kuliah \"" + var7 + "\" sudah ada, gagal ditambahkan.");
+         }
+      }
+
+      System.out.println();
+      var4.printCourses();
+      System.out.println(var4.toString());
+      System.out.print("\nMasukkan mata kuliah yang ingin dihapus: ");
+      String var15 = var1.nextLine();
+      boolean var16 = var4.removeCourse(var15);
+      System.out.println(var16 ? "Berhasil menghapus " + var15 : "Mata kuliah tidak ditemukan!");
+      var4.printCourses();
+      System.out.println("\n=== Input Data Mahasiswa ===");
+      System.out.print("Nama Mahasiswa   : ");
+      String var17 = var1.nextLine();
+      System.out.print("Alamat Mahasiswa : ");
+      String var9 = var1.nextLine();
+      Student var10 = new Student(var17, var9);
+      System.out.print("Jumlah mata kuliah yang diambil: ");
+      int var11 = Integer.parseInt(var1.nextLine());
+
+      for(int var12 = 0; var12 < var11; ++var12) {
+         System.out.print("Nama Mata Kuliah ke-" + (var12 + 1) + ": ");
+         String var13 = var1.nextLine();
+         System.out.print("Nilai Mata Kuliah tersebut: ");
+         int var14 = Integer.parseInt(var1.nextLine());
+         var10.addCourseGrade(var13, var14);
+      }
+
+      System.out.println();
+      var10.printGrades();
+      System.out.println("Rata-rata nilai: " + var10.getAverageGrade());
+      System.out.println(var10.toString());
+      var1.close();
+   }
+}
